@@ -12,7 +12,12 @@ contract RouterWashAttacker {
         IERC20 asset = IERC20(IOrionVault(vault).asset());
         asset.approve(router, type(uint256).max);
         for (uint256 i; i < rounds; ++i) {
-            IOrionDistributionRouter(router).requestDepositWithDistribution(vault, distributorId, assets);
+            IOrionDistributionRouter(router).requestDepositWithDistribution(
+                vault,
+                distributorId,
+                assets,
+                address(this)
+            );
             IOrionVault(vault).cancelDepositRequest(assets);
         }
     }

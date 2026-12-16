@@ -47,7 +47,7 @@ One Hardhat script deploys a single plugin. KBest *operation* (cron / `submitInt
 | `eas` | `EasAccessControl` | `OWNER`, `EAS`, `SCHEMA_UID`, `TRUSTED_ATTESTERS`, `POLICY_MODE` (`0` email / `1` nationality), `EMAIL_DOMAIN_HASH`, `COUNTRY_CODES` | EAS attestation gate |
 | `all-of` | `AllOfDepositAccessControl` | `GATES` (comma addresses) | AND-composes deposit gates |
 | `trex` | `TrexAccessControl` | `IDENTITY_REGISTRY`, optional `MODULAR_COMPLIANCE` | ERC-3643 Identity Registry (+ optional ModularCompliance) bridge; ONCHAINID-backed `isVerified`; compliance uses vault-passed `(from, to, value)` |
-| `router` | `OrionDistributionRouter` | `SEPOLIA_ORION_CONFIG_ADDRESS` / `MAINNET_ORION_CONFIG_ADDRESS` | Distributor-routed `requestDepositFor` |
+| `router` | `OrionDistributionRouter` | `SEPOLIA_ORION_CONFIG_ADDRESS` / `MAINNET_ORION_CONFIG_ADDRESS` | Distributor-routed `requestDepositFor` with a separate payer and beneficiary |
 | `tvl` | `KBestTvlWeightedAverage` | `SEPOLIA_ORION_CONFIG_ADDRESS` / `MAINNET_ORION_CONFIG_ADDRESS`, `STRATEGIST_K` (default `10`), optional `VAULT_ADDRESS` (vault manager calls `updateStrategist`) | Top-K by TVL, TVL weights |
 | `apy-equal` | `KBestApyStrategist` | same | Top-K by APY, equal weights |
 | `apy-weighted` | `KBestApyStrategist` | same | Top-K by APY, APY weights |
