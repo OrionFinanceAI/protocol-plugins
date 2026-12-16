@@ -13,6 +13,7 @@ const config = defineConfig({
   },
   defaultNetwork: "hardhat",
   solidity: {
+    isolated: true,
     npmFilesToBuild: [
       "@openzeppelin/contracts/token/ERC20/IERC20.sol",
       "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
