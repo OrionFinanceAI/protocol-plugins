@@ -17,7 +17,7 @@ import { createVaultWithGates, parseUnderlying } from "../access_controllers/hel
  * volume can be wash-inflated atomically and cancellations are not attributed to a distributor.
  * Offchain settlement must reconcile against fulfilled deposits, never against this event alone.
  */
-describe("OrionDistributionRouter — attribution integrity (PoC)", function () {
+describe("OrionDistributionRouter attribution integrity (PoC)", function () {
   let owner: SignerWithAddress;
   let strategist: SignerWithAddress;
   let user: SignerWithAddress;
@@ -71,8 +71,8 @@ describe("OrionDistributionRouter — attribution integrity (PoC)", function () 
     const amt = parseUnderlying("100");
     await asset.mint(user.address, amt * 2n);
     await asset.connect(user).approve(await router.getAddress(), amt * 2n);
-    await router.connect(user).requestDepositWithDistribution(await vault.getAddress(), A, amt);
-    await router.connect(user).requestDepositWithDistribution(await vault.getAddress(), B, amt);
+    await router.connect(user).requestDepositWithDistribution(await vault.getAddress(), A, amt, user.address);
+    await router.connect(user).requestDepositWithDistribution(await vault.getAddress(), B, amt, user.address);
     expect(await vault.pendingDepositOf(user.address)).to.equal(amt * 2n);
     await vault.connect(user).cancelDepositRequest(amt); // no event links this to A or B
     expect(await vault.pendingDepositOf(user.address)).to.equal(amt);

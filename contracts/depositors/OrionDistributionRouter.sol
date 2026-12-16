@@ -32,23 +32,27 @@ contract OrionDistributionRouter is IOrionDistributionRouter, ReentrancyGuard {
     }
 
     /// @inheritdoc IOrionDistributionRouter
+    /// @dev The payer is always `msg.sender`: only the caller's own allowance is ever spent, so no third party can
+    /// pull funds from an account that approved this router. `beneficiary` is passed through to the vault, which
+    /// evaluates its deposit and holder access control against `beneficiary` and credits the queue entry to it.
     function requestDepositWithDistribution(
         address vault,
         bytes32 distributorId,
-        uint256 assets
+        uint256 assets,
+        address beneficiary
     ) external nonReentrant {
-        if (vault == address(0)) revert ZeroAddress();
+        if (vault == address(0) || beneficiary == address(0)) revert ZeroAddress();
         if (assets == 0) revert ZeroAmount();
         if (!config.isOrionVault(vault)) revert VaultNotAllowed(vault);
 
-        address user = msg.sender;
+        address payer = msg.sender;
         IERC20 asset = IERC20(IOrionVault(vault).asset());
 
-        asset.safeTransferFrom(user, address(this), assets);
+        asset.safeTransferFrom(payer, address(this), assets);
         asset.forceApprove(vault, assets);
 
-        emit DistributionDeposit(distributorId, vault, user, assets);
+        emit DistributionDeposit(distributorId, vault, beneficiary, payer, assets);
 
-        IOrionVault(vault).requestDepositFor(user, assets);
+        IOrionVault(vault).requestDepositFor(beneficiary, assets);
     }
 }

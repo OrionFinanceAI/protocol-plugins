@@ -212,7 +212,9 @@ describe("Deposit policy gates", function () {
       await mockAsset.connect(user1).approve(await router.getAddress(), cap);
 
       await expect(
-        router.connect(user1).requestDepositWithDistribution(await vault.getAddress(), ethers.id("partner-a"), cap),
+        router
+          .connect(user1)
+          .requestDepositWithDistribution(await vault.getAddress(), ethers.id("partner-a"), cap, user1.address),
       )
         .to.emit(vault, "DepositRequest")
         .withArgs(user1.address, cap);
@@ -233,7 +235,7 @@ describe("Deposit policy gates", function () {
       await expect(
         router
           .connect(user1)
-          .requestDepositWithDistribution(await vault.getAddress(), ethers.id("partner-a"), overshoot),
+          .requestDepositWithDistribution(await vault.getAddress(), ethers.id("partner-a"), overshoot, user1.address),
       ).to.be.revertedWithCustomError(vault, "DepositNotAllowed");
     });
   });
