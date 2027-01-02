@@ -61,7 +61,7 @@
     "solhint": "^6.2.5",
     "solhint-plugin-prettier": "^0.1.0",
     "typechain": "^8.3.2",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.2"
   },
   "dependencies": {
     "@erc3643org/erc-3643": "4.1.3",
