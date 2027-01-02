@@ -18,7 +18,6 @@ overrides:
   js-yaml@>=3.0.0 <3.15.3: '>=3.15.3 <4.0.0'
   js-yaml@>=4.0.0 <4.3.3: '>=4.3.3 <5.0.0'
   tmp@<0.2.6: '>=0.2.6'
-  zod@<4.6.6: '>=4.6.6'
   serialize-javascript@<=7.0.2: '>=7.1.3'
   serialize-javascript@>=5.0.0 <7.1.3: '>=7.1.3'
 
@@ -37,7 +36,7 @@ importers:
         version: 5.6.1
       '@orion-finance/protocol':
         specifier: github:OrionFinanceAI/protocol#abis-v2.8.0
-        version: https://codeload.github.com/OrionFinanceAI/protocol/tar.gz/6245a2242163912c7da745a73bf13790c5fbee3b(@types/node@26.6.12)(ethers@6.18.0)(supports-color@8.1.1)
+        version: https://codeload.github.com/OrionFinanceAI/protocol/tar.gz/6245a2242163912c7da745a73bf13790c5fbee3b(@types/node@26.6.12)(ethers@6.18.0)
     devDependencies:
       '@eslint/eslintrc':
         specifier: ^3.3.7
@@ -59,16 +58,16 @@ importers:
         version: 3.0.12(hardhat@3.25.0)
       '@nomicfoundation/hardhat-toolbox-mocha-ethers':
         specifier: ^4.0.0
-        version: 4.0.0(661bef726d10d726ec379ab12aa3c3b0)
+        version: 4.0.0(8547e360ff085d7f2d5bea133985785b)
       '@nomicfoundation/hardhat-typechain':
         specifier: ^3.1.3
-        version: 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(supports-color@8.1.1)(typescript@6.0.3)
+        version: 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(typescript@6.0.3)
       '@nomicfoundation/hardhat-verify':
         specifier: 3.1.6
         version: 3.1.6(hardhat@3.25.0)
       '@typechain/ethers-v6':
         specifier: ^0.5.1
-        version: 0.5.1(ethers@6.18.0)(typechain@8.3.2(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+        version: 0.5.1(ethers@6.18.0)(typechain@8.3.2(typescript@6.0.3))(typescript@6.0.3)
       '@types/chai':
         specifier: ^5.2.3
         version: 5.2.3
@@ -128,7 +127,7 @@ importers:
         version: 0.1.0(prettier-plugin-solidity@2.5.0(prettier@3.10.3))(prettier@3.10.3)
       typechain:
         specifier: ^8.3.2
-        version: 8.3.2(supports-color@8.1.1)(typescript@6.0.3)
+        version: 8.3.2(typescript@6.0.3)
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -816,7 +815,7 @@ packages:
   '@nomicfoundation/hardhat-zod-utils@3.0.9':
     resolution: {integrity: sha512-KSlTWx6mvOGr06aVs3RKoNE+UVdkEsLqMNpak5Ag+6ZqklBs+SOPJeLjjyuXcneBkf7Rwpa8qQdTSKDJx3Dt+Q==}
     peerDependencies:
-      zod: '>=4.6.6'
+      zod: ^3.23.8
 
   '@nomicfoundation/ignition-core@3.1.9':
     resolution: {integrity: sha512-HpAUqg3wh1FnpQMfLc/K10UJFTcyABLcPiZmNk5Rc5Znx1FzMOLPUvyMO/Vl3Ta21u8INQJ2VhmJeCiXpRzgRw==}
@@ -2466,8 +2465,8 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zod@4.6.7:
-    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+  zod@3.25.76:
+    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
 snapshots:
 
@@ -2542,7 +2541,7 @@ snapshots:
       hashery: 3.0.6
       keyv: 5.6.0
 
-  '@chainlink/contracts@1.5.0(@types/node@26.6.12)(ethers@6.18.0)(supports-color@8.1.1)':
+  '@chainlink/contracts@1.5.0(@types/node@26.6.12)(ethers@6.18.0)':
     dependencies:
       '@arbitrum/nitro-contracts': 3.0.0
       '@changesets/cli': 2.31.1(@types/node@26.6.12)
@@ -3203,11 +3202,11 @@ snapshots:
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 5.4.0
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       ethereum-cryptography: 3.2.0
       ethers: 6.18.0
       hardhat: 3.25.0
-      zod: 4.6.7
+      zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -3242,19 +3241,19 @@ snapshots:
       '@noble/hashes': 1.7.1
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 4.4.0
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       hardhat: 3.25.0
-      zod: 4.6.7
+      zod: 3.25.76
 
   '@nomicfoundation/hardhat-mocha@4.0.2(hardhat@3.25.0)(mocha@12.0.3)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 5.4.0
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       hardhat: 3.25.0
       mocha: 12.0.3
       tsx: 4.23.16
-      zod: 4.6.7
+      zod: 3.25.76
 
   '@nomicfoundation/hardhat-network-helpers@3.0.12(hardhat@3.25.0)':
     dependencies:
@@ -3262,7 +3261,7 @@ snapshots:
       '@nomicfoundation/hardhat-utils': 5.4.0
       hardhat: 3.25.0
 
-  '@nomicfoundation/hardhat-toolbox-mocha-ethers@4.0.0(661bef726d10d726ec379ab12aa3c3b0)':
+  '@nomicfoundation/hardhat-toolbox-mocha-ethers@4.0.0(8547e360ff085d7f2d5bea133985785b)':
     dependencies:
       '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
       '@nomicfoundation/hardhat-ethers-chai-matchers': 3.0.14(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(chai@6.3.0)(ethers@6.18.0)(hardhat@3.25.0)
@@ -3271,7 +3270,7 @@ snapshots:
       '@nomicfoundation/hardhat-keystore': 3.0.13(hardhat@3.25.0)
       '@nomicfoundation/hardhat-mocha': 4.0.2(hardhat@3.25.0)(mocha@12.0.3)
       '@nomicfoundation/hardhat-network-helpers': 3.0.12(hardhat@3.25.0)
-      '@nomicfoundation/hardhat-typechain': 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(supports-color@8.1.1)(typescript@6.0.3)
+      '@nomicfoundation/hardhat-typechain': 3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(typescript@6.0.3)
       '@nomicfoundation/hardhat-verify': 3.1.6(hardhat@3.25.0)
       '@nomicfoundation/ignition-core': 3.1.9
       chai: 6.3.0
@@ -3279,17 +3278,17 @@ snapshots:
       hardhat: 3.25.0
       mocha: 12.0.3
 
-  '@nomicfoundation/hardhat-typechain@3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(supports-color@8.1.1)(typescript@6.0.3)':
+  '@nomicfoundation/hardhat-typechain@3.1.3(@nomicfoundation/hardhat-ethers@4.2.3(hardhat@3.25.0))(ethers@6.18.0)(hardhat@3.25.0)(typescript@6.0.3)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-ethers': 4.2.3(hardhat@3.25.0)
       '@nomicfoundation/hardhat-utils': 5.4.0
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
-      '@typechain/ethers-v6': 0.5.1(ethers@6.18.0)(typechain@8.3.2(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
+      '@typechain/ethers-v6': 0.5.1(ethers@6.18.0)(typechain@8.3.2(typescript@6.0.3))(typescript@6.0.3)
       ethers: 6.18.0
       hardhat: 3.25.0
-      typechain: 8.3.2(supports-color@8.1.1)(typescript@6.0.3)
-      zod: 4.6.7
+      typechain: 8.3.2(typescript@6.0.3)
+      zod: 3.25.76
     transitivePeerDependencies:
       - supports-color
       - typescript
@@ -3322,16 +3321,16 @@ snapshots:
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 5.4.0
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       cbor2: 2.4.2
       hardhat: 3.25.0
-      zod: 4.6.7
+      zod: 3.25.76
 
-  '@nomicfoundation/hardhat-zod-utils@3.0.9(zod@4.6.7)':
+  '@nomicfoundation/hardhat-zod-utils@3.0.9(zod@3.25.76)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 5.4.0
-      zod: 4.6.7
+      zod: 3.25.76
 
   '@nomicfoundation/ignition-core@3.1.9':
     dependencies:
@@ -3408,9 +3407,9 @@ snapshots:
 
   '@openzeppelin/contracts@5.6.1': {}
 
-  '@orion-finance/protocol@https://codeload.github.com/OrionFinanceAI/protocol/tar.gz/6245a2242163912c7da745a73bf13790c5fbee3b(@types/node@26.6.12)(ethers@6.18.0)(supports-color@8.1.1)':
+  '@orion-finance/protocol@https://codeload.github.com/OrionFinanceAI/protocol/tar.gz/6245a2242163912c7da745a73bf13790c5fbee3b(@types/node@26.6.12)(ethers@6.18.0)':
     dependencies:
-      '@chainlink/contracts': 1.5.0(@types/node@26.6.12)(ethers@6.18.0)(supports-color@8.1.1)
+      '@chainlink/contracts': 1.5.0(@types/node@26.6.12)(ethers@6.18.0)
       '@openzeppelin/contracts': 5.6.1
       '@openzeppelin/contracts-upgradeable': 5.6.1(@openzeppelin/contracts@5.6.1)
       '@uniswap/v3-core': 1.0.2-solc-0.8-simulate
@@ -3472,12 +3471,12 @@ snapshots:
     dependencies:
       defer-to-connect: 2.0.1
 
-  '@typechain/ethers-v6@0.5.1(ethers@6.18.0)(typechain@8.3.2(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)':
+  '@typechain/ethers-v6@0.5.1(ethers@6.18.0)(typechain@8.3.2(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
       ethers: 6.18.0
       lodash: 4.18.1
       ts-essentials: 7.0.3(typescript@6.0.3)
-      typechain: 8.3.2(supports-color@8.1.1)(typescript@6.0.3)
+      typechain: 8.3.2(typescript@6.0.3)
       typescript: 6.0.3
 
   '@types/chai-as-promised@8.0.2':
@@ -3517,7 +3516,7 @@ snapshots:
       '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@typescript-eslint/scope-manager': 8.77.0
       '@typescript-eslint/type-utils': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(typescript@6.0.3)
       '@typescript-eslint/visitor-keys': 8.77.0
       eslint: 10.17.0(supports-color@8.1.1)
       ignore: 7.0.18
@@ -3565,7 +3564,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/typescript-estree': 8.77.0(supports-color@8.1.1)(typescript@6.0.3)
-      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
+      '@typescript-eslint/utils': 8.77.0(eslint@10.17.0(supports-color@8.1.1))(typescript@6.0.3)
       debug: 4.4.3(supports-color@8.1.1)
       eslint: 10.17.0(supports-color@8.1.1)
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -3592,7 +3591,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)':
+  '@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@8.1.1))(typescript@6.0.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(supports-color@8.1.1))
       '@typescript-eslint/scope-manager': 8.77.0
@@ -4218,7 +4217,7 @@ snapshots:
       '@nomicfoundation/hardhat-errors': 3.3.0
       '@nomicfoundation/hardhat-utils': 5.4.0
       '@nomicfoundation/hardhat-vendored': 3.0.4
-      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@4.6.7)
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       '@nomicfoundation/solidity-analyzer': 0.1.2
       '@sentry/core': 9.47.2
       adm-zip: 0.6.1
@@ -4231,7 +4230,7 @@ snapshots:
       semver: 7.8.6
       tsx: 4.23.16
       ws: 8.23.4
-      zod: 4.6.7
+      zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -4915,7 +4914,7 @@ snapshots:
 
   type-detect@4.1.0: {}
 
-  typechain@8.3.2(supports-color@8.1.1)(typescript@6.0.3):
+  typechain@8.3.2(typescript@6.0.3):
     dependencies:
       '@types/prettier': 2.7.3
       debug: 4.4.3(supports-color@8.1.1)
@@ -4985,4 +4984,4 @@ snapshots:
 
   yocto-queue@0.1.0: {}
 
-  zod@4.6.7: {}
+  zod@3.25.76: {}
